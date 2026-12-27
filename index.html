@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1033">
+<meta name="description" content="Brain Master – Mind Gym by RN: 13 brain-training and puzzle games with daily challenges, levels and progress tracking.">
+<meta name="application-name" content="Brain Master – Mind Gym">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brain Master – Mind Gym | by RN">
+<meta property="og:description" content="Train your mind with 13 puzzles, brain games and daily challenges.">
+<meta name="author" content="RN">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.svg" type="image/svg+xml">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<title>Brain Master – Mind Gym | by RN</title>
+<style>
+:root{--bg:#1b1440;--card:#2b2160;--ink:#fff;--mut:#bdb4e8;--acc:#ffcf4a}
+.light{--bg:#f1efff;--card:#fff;--ink:#21184a;--mut:#665d93;--acc:#ffbe1a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:2rem;font-weight:900;margin:8px 0;line-height:1.1}h2{font-size:1.15rem;margin:18px 0 8px}
+button,input{font:inherit;color:inherit;border:0;border-radius:16px;padding:13px;background:var(--card)}
+button{cursor:pointer;font-weight:700;box-shadow:0 4px 0 #0004;transition:transform .1s}
+button:active{transform:translateY(3px) scale(.98);box-shadow:none}button:disabled{cursor:default}
+.box{background:var(--card);border-radius:20px;padding:16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{min-height:118px;color:#fff;text-align:left;border-radius:24px}
+.game i{font-style:normal;font-size:2.2rem;display:block}
+.wide{width:100%;margin:6px 0}.main{background:var(--acc);color:#241600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{height:10px;border-radius:9px;background:#8885;overflow:hidden}.bar b{display:block;height:100%;background:var(--acc)}
+.mut{color:var(--mut)}.stim{text-align:center;font-size:1.7rem;font-weight:800;margin:14px 0;overflow-wrap:anywhere}
+.opt{min-height:58px;font-size:1.15rem}.ok{background:#14955a!important;color:#fff}.no{background:#d63b55!important;color:#fff}
+.cells{display:grid;gap:5px;max-width:300px;margin:auto}.cells button,.cells span{padding:8px 0;font-size:1.5rem;text-align:center}
+svg{max-width:100%;vertical-align:middle}.pop{animation:p .25s ease-out}@keyframes p{from{opacity:0;transform:scale(.95)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--bg:#0b1033;--card:#ffffff17;--ink:#fff;--mut:#b7c2f5;--acc:#35e0ff}
+.light{--bg:#e9efff;--card:#ffffffd9;--ink:#141b4d;--mut:#55609a;--acc:#19c8ee}
+body{min-height:100vh;background:radial-gradient(circle at 0 0,#6d3bff55,transparent 55%),radial-gradient(circle at 100% 40%,#00c2ff38,transparent 55%),var(--bg) fixed}
+main{position:relative;z-index:1;padding-bottom:40px}
+button,input,.box{border:1px solid #8fa8ff45}
+button{background:linear-gradient(160deg,#ffffff22,transparent),var(--card);box-shadow:0 5px 0 #05072055,0 8px 20px #0003;min-height:48px}
+.box{backdrop-filter:blur(10px);box-shadow:inset 0 1px #ffffff30,0 10px 30px #0004}
+.main{background:linear-gradient(90deg,#35e0ff,#9d7bff);color:#08103a}
+.opt{border-radius:20px;min-height:68px}h2{letter-spacing:-.01em}
+.ok{background:linear-gradient(135deg,#19b86b,#087a55)!important;animation:win .45s;box-shadow:0 0 22px #24e08999!important}
+.no{background:linear-gradient(135deg,#f0486a,#a81e48)!important;animation:shake .35s}
+@keyframes win{50%{transform:scale(1.07)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.bar b{background:linear-gradient(90deg,#35e0ff,#b07bff);box-shadow:0 0 12px #35e0ff;border-radius:9px;transition:width .5s;animation:grow .7s}
+@keyframes grow{from{width:0}}
+.tbar{margin:8px 0}.tbar b{width:100%;animation:drain linear forwards}@keyframes drain{to{width:0}}
+#time{display:inline-block;background:var(--card);padding:6px 16px;border-radius:30px;font-weight:800;margin:6px 0}
+.stim:not(:empty):not(.box){padding:8px;border-radius:22px;background:var(--card)}
+.hero{display:flex;gap:14px;align-items:center}
+.ava{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;font-weight:900;color:#08103a;background:linear-gradient(135deg,#35e0ff,#b07bff);box-shadow:0 0 24px #7b8cff99;flex:none}
+.daily{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:26px;background:linear-gradient(120deg,#6a35ff,#0a8fd8);color:#fff}
+.daily i{font-style:normal;font-size:2.6rem}
+.game{position:relative;overflow:hidden;min-height:184px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:0 8px 22px var(--g),inset 0 2px #fff5}
+.game:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#ffffff22;right:-35px;top:-35px}
+.game i{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#fff8,#fff1);box-shadow:0 6px 0 #0003,inset 0 2px #fff9;text-shadow:0 4px 5px #0006;transform:rotate(-6deg)}
+.game small{font-weight:600}.dots{letter-spacing:3px}
+.play{margin-top:auto;align-self:stretch;text-align:center;background:#fff;color:#171c55;border-radius:30px;padding:5px}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.12)}.game:hover{transform:translateY(-4px)}}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}.sky s{position:absolute;bottom:-10px;border-radius:50%;background:#8feaff;box-shadow:0 0 10px #8feaff;animation:rise linear infinite;opacity:.55}
+@keyframes rise{to{transform:translateY(-110vh)}}
+#load{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;color:#fff;background:radial-gradient(circle,#43208f,#080c2c 70%);transition:opacity .5s}
+#load .brain{font-size:5.5rem;filter:drop-shadow(0 0 25px #35e0ff);animation:beat 1.2s infinite}@keyframes beat{50%{transform:scale(1.12)}}
+#load .bar{width:230px;margin:14px}#load .bar b{width:0;animation:none}
+.fly{position:fixed;left:50%;top:45%;z-index:15;pointer-events:none;font-size:1.5rem;font-weight:900;color:#ffe45c;text-shadow:0 2px 8px #000;white-space:nowrap;animation:fly 1.1s forwards}
+@keyframes fly{from{transform:translate(-50%,0)}to{transform:translate(-50%,-190px);opacity:0}}
+.conf{position:fixed;top:-20px;z-index:14;width:9px;height:15px;pointer-events:none;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+.rn-footer{display:flex;align-items:center;gap:12px;margin:26px 2px 0;padding:14px;border:1px solid #8fa8ff45;border-radius:18px;background:var(--card)}
+.rn-mark{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#35e0ff,#9d7bff);color:#08103a;font-weight:950;letter-spacing:-1px}
+.rn-large{width:68px;height:68px;font-size:1.4rem;margin:auto}
+.rn-footer small,.rn-copy{color:var(--mut)}
+.rn-footer .rn-about{margin-left:auto;padding:9px 13px;min-height:40px}
+.rn-copy{text-align:center;font-size:.78rem;margin:8px 0 20px}
+.rn-about-card{text-align:center}
+</style></head><body><div id="load"><div class="brain">🧠</div><h1>BRAIN MASTER</h1><div>Mind gym</div><div class="bar"><b></b></div><b id="pc">0%</b><p id="tip"></p></div><div class="sky" aria-hidden="true"></div><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),N=(a,b)=>a+R(b-a+1),P=a=>a[R(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const L=['Beginner','Intermediate','Advanced'];
+const G=[['Math Challenge','➗','#e5484d'],['Number Genius','🔢','#8e4ec6'],['Memory Master','🧠','#d6409f'],['Logic Detective','🕵️','#3e63dd'],['3D Mind Puzzle','🧊','#0d8a9e'],['Focus Challenge','🎯','#2b9a66'],['Equation Master','🧮','#d9660b'],['Brain Teaser','💡','#9a6b00']];
+
+let S={name:'Player',xp:0,coins:50,streak:0,last:'',dark:true,sound:true,len:10,un:[0,0,0,0,0,0,0,0],best:{},rounds:0,right:0,perfect:0,daily:'',chal:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('brainMaster'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('brainMaster',JSON.stringify(S))}catch(e){}};
+const day=(d=0)=>new Date(Date.now()+d*864e5).toDateString();
+const level=()=>1+Math.floor(S.xp/200);
+
+/* question builders */
+function Q(q,c,w,h,e,s='',m=''){let o=[String(c)];for(const x of mix(w))if(o.length<4&&!o.includes(String(x)))o.push(String(x));o=mix(o);return{q,o,a:o.indexOf(String(c)),h,e,s,m}}
+const near=n=>[n+1,n-1,n+2,n-2,n+10,n+3].filter(x=>x>=0);
+const NQ=(q,c,h,e,s,m)=>Q(q,c,near(c),h,e,s,m);
+
+function math(l){const k=R(4),M=[12,50,150][l];let a=N(2,M),b=N(2,M),t,c;
+if(k==0){t=`${a} + ${b}`;c=a+b}else if(k==1){if(b>a)[a,b]=[b,a];t=`${a} − ${b}`;c=a-b}
+else{a=N(2,[9,12,25][l]);b=N(2,[9,12,19][l]);if(k==2){t=`${a} × ${b}`;c=a*b}else{t=`${a*b} ÷ ${a}`;c=b}}
+if(l==2&&R(2)){const d=N(5,40);t=`(${t}) + ${d}`;c+=d}
+return NQ('Solve it',c,'Work in steps: brackets first, then tens and ones.',`${t} = ${c}`,t)}
+
+function numbers(l){const k=R(l?4:2),a=N(1,9),d=N(2,[5,9,15][l]);let s=[],h,why;
+for(let i=0;i<6;i++){
+if(k==0){s.push(a+d*i);h='Look at the gap between neighbours.';why=`Add ${d} each time.`}
+else if(k==1){s.push(a*2**i);h='Each term grows by multiplying.';why='Multiply by 2 each time.'}
+else if(k==2){s.push((a+i)**2);h='Think of square numbers.';why=`Squares of ${a}, ${a+1}, ${a+2}…`}
+else{s.push(i<2?[a,d][i]:s[i-1]+s[i-2]);h='Use the two numbers before.';why='Each term is the sum of the previous two.'}}
+const p=l?N(2,5):5,c=s[p];s[p]='?';return NQ('Find the missing number',c,h,`${why} Missing: ${c}`,s.join(', '))}
+
+function memory(l){const set=P([['0','1','2','3','4','5','6','7','8','9'],['🔴','🔵','🟢','🟡','🟣','🟠'],['★','▲','●','■','♥','♣','♦']]),n=[4,5,7][l];
+const s=Array.from({length:n},()=>P(set)),str=s.join(' ');let r;
+if(R(2)){const i=R(n);r=Q(`Which item was in position ${i+1}?`,s[i],set,'Picture the row from left to right.',`The row was ${str}`)}
+else{const w=[];while(w.length<3){const t=[...s];t[R(n)]=P(set);if(t.join(' ')!=str&&!w.includes(t.join(' ')))w.push(t.join(' '))}
+r=Q('Which row did you see?',str,w,'Recall the first and last items.',`The row was ${str}`)}
+r.m=str;return r}
+
+function logic(l){const k=R(4);
+if(k==0){const [a,b,c]=mix(['Asha','Ravi','Meera','Kabir','Zoya','Arjun']);const tall=R(2);
+return Q(`Who is the ${tall?'tallest':'shortest'}?`,tall?a:c,[a,b,c],'Put the three in one line.',`Order from tallest: ${a}, ${b}, ${c}.`,mix([`${a} is taller than ${b}.`,`${b} is taller than ${c}.`]).join('<br>'))}
+if(k==1){const x=mix(['▲','●','■','★','♦']),n=l+2,u=x.slice(0,n),len=n*2+R(n),s=Array.from({length:len},(_,i)=>u[i%n]);
+return Q('Which shape comes next?',u[len%n],x,'Find the block that repeats.',`${u.join(' ')} repeats.`,s.join(' ')+' ?')}
+if(k==2){const sh=N(1,l+1),enc=w=>[...w].map(c=>String.fromCharCode((c.charCodeAt()-65+sh)%26+65)).join(''),w=P(['CAT','SUN','PEN','BOX','MAP','CUP']);
+return Q(`What is the code for ${w}?`,enc(w),[1,2,3,4,5].map(i=>[...w].map(c=>String.fromCharCode((c.charCodeAt()-65+sh+i)%26+65)).join('')),'See how far each letter moves.',`Each letter moves ${sh} forward.`,`DOG → ${enc('DOG')}`)}
+const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],s=R(7),n=N(3,[10,30,100][l]),c=D[(s+n)%7];
+return Q(`Today is ${D[s]}. What day is it after ${n} days?`,c,D,'Every 7 days the weekday repeats.',`${n} ÷ 7 leaves ${n%7}, so it is ${c}.`)}
+
+/* isometric cubes */
+function iso(cubes){let h='';for(const[x,y,z]of [...cubes].sort((a,b)=>a[0]+a[1]+a[2]-b[0]-b[1]-b[2])){const X=(x-y)*14,Y=(x+y)*8-z*16,f=(p,c)=>`<polygon points="${p}" fill="${c}" stroke="#123"/>`;
+h+=f(`${X},${Y-8} ${X+14},${Y} ${X},${Y+8} ${X-14},${Y}`,'#8ee8f5')+f(`${X-14},${Y} ${X},${Y+8} ${X},${Y+24} ${X-14},${Y+16}`,'#20a9c0')+f(`${X+14},${Y} ${X},${Y+8} ${X},${Y+24} ${X+14},${Y+16}`,'#0f7286')}
+return`<svg width="110" height="100" viewBox="-50 -60 100 120">${h}</svg>`}
+const norm=s=>{const a=Math.min(...s.map(p=>p[0])),b=Math.min(...s.map(p=>p[1]));return s.map(([x,y])=>[x-a,y-b]).sort((p,q)=>p[0]-q[0]||p[1]-q[1])};
+const rot=s=>norm(s.map(([x,y])=>[-y,x])),key=s=>JSON.stringify(norm(s));
+const turns=s=>{const o=[norm(s)];for(let i=0;i<3;i++)o.push(rot(o[i]));return o};
+const flat=s=>iso(s.map(([x,y])=>[x,y,0]));
+
+function space(l){
+if(R(2)){const n=l+2,H=[];let c=[];for(let x=0;x<Math.min(n,3);x++){H[x]=[];for(let y=0;y<Math.min(n,3);y++){const max=Math.min(x?H[x-1][y]:l+2,y?H[x][y-1]:l+2);H[x][y]=N(x+y?0:1,max);for(let z=0;z<H[x][y];z++)c.push([x,y,z])}}
+return NQ('How many cubes are there? Count the hidden ones under the tops.',c.length,'Count column by column.',`There are ${c.length} cubes.`,iso(c))}
+for(;;){const s=[[0,0]];while(s.length<l+4){const[x,y]=P(s),[i,j]=P([[1,0],[-1,0],[0,1],[0,-1]]),p=[x+i,y+j];if(Math.abs(p[0])<2&&Math.abs(p[1])<2&&!s.some(q=>q+''==p+''))s.push(p)}
+const t=turns(s),keys=t.map(key),mir=turns(s.map(([x,y])=>[y,x]));
+if(mir.some(m=>keys.includes(key(m))))continue;
+const good=P(t.slice(1)),w=[...new Map(mir.map(m=>[key(m),flat(m)])).values()];if(w.length<3)continue;
+return Q('Which is the same shape, only turned (not flipped)?',flat(good),w,'Follow the longest arm and see which side the others stick out.','The correct choice is a pure rotation. The others are mirror images.',flat(norm(s)))}}
+
+const cells=(a,n,tap)=>`<div class="cells" style="grid-template-columns:repeat(${n},1fr)">${a.map((x,i)=>tap?`<button onclick="pick(${i})" id="o${i}">${x}</button>`:`<span>${x}</span>`).join('')}</div>`;
+function focus(l){const k=R(3),n=l+3,[a,b]=P([['😀','😃'],['🕐','🕑'],['O','Q'],['E','F'],['🌕','🌖'],['b','d']]),i=R(n*n),base=Array(n*n).fill(a),odd=[...base];odd[i]=b;
+if(k==0)return{q:'Tap the one that is different',grid:1,s:cells(odd,n,1),a:i,h:`Look in row ${Math.floor(i/n)+1}.`,e:`It was in row ${Math.floor(i/n)+1}, column ${i%n+1}.`};
+if(k==1){const set=['🍎','🍋','🍇','🍓','🥝'],x=base.map(()=>P(set)),y=[...x];y[i]=P(set.filter(v=>v!=x[i]));return{q:'Tap the difference in the lower grid',grid:1,s:cells(x,n)+'<hr>'+cells(y,n,1),a:i,h:`Compare row ${Math.floor(i/n)+1}.`,e:`Row ${Math.floor(i/n)+1}, column ${i%n+1} changed.`}}
+const g=base.map(()=>R(3)?a:b),c=g.filter(v=>v==b).length;return NQ(`How many ${b} are there?`,c,'Count one row at a time.',`There are ${c}.`,cells(g,n))}
+
+function equation(l){const ops={'+':(a,b)=>a+b,'−':(a,b)=>a-b,'×':(a,b)=>a*b,'÷':(a,b)=>a/b};
+if(R(2))for(;;){const o=P(Object.keys(ops)),b=N(2,[5,9,15][l]),a=o=='÷'?b*N(2,9):N(b,b+[10,30,60][l]),c=ops[o](a,b);
+if(Object.values(ops).filter(f=>f(a,b)==c).length==1)return Q('Choose the missing operator',o,Object.keys(ops),'Is the result bigger or smaller than the first number?',`${a} ${o} ${b} = ${c}`,`${a} ▢ ${b} = ${c}`)}
+const x=N(2,[10,20,40][l]),m=l?N(2,9):1,b=N(1,[10,30,60][l]),t=m>1?`${m} × ▢ + ${b} = ${m*x+b}`:`▢ + ${b} = ${x+b}`;
+return NQ('Find the missing number',x,'Undo the addition first.',`Subtract ${b}${m>1?`, then divide by ${m}`:''}: ▢ = ${x}`,t)}
+
+/* question | answer | wrong answers | explanation */
+const T=`What has hands but cannot clap?|A clock|A glove,A statue,A tree|A clock has hands that only point.
+A farmer has 17 sheep. All but 9 run away. How many are left?|9|8,17,0|“All but 9” means 9 stay.
+What gets wetter the more it dries?|A towel|The sun,Sand,Soap|A towel soaks up water while drying you.
+How many months have 28 days?|12|1,2,11|Every month has at least 28 days.
+You overtake the person in 2nd place. Your place?|2nd|1st,3rd,Last|You take their position.
+Which is heavier: 1 kg iron or 1 kg cotton?|Both equal|Iron,Cotton,Cannot tell|Both are 1 kg.
+What has keys but opens no locks?|A piano|A map,A door,A safe|Piano keys make music.
+3 cats catch 3 mice in 3 minutes. Cats needed for 100 mice in 100 minutes?|3|100,33,9|3 cats catch 1 mouse per minute.
+A bat and ball cost ₹110. The bat costs ₹100 more than the ball. Ball price?|₹5|₹10,₹15,₹1|₹5 + ₹105 = ₹110.
+How many times can you subtract 5 from 25?|Once|5,4,25|After once, you subtract from 20.
+What goes up but never comes down?|Your age|A kite,Rain,A lift|Age only increases.
+A doctor gives 3 pills, one every half hour. How long do they last?|1 hour|1.5 hours,3 hours,30 minutes|Taken at 0, 30 and 60 minutes.
+What is half of 2 + 2?|3|2,1,4|Half of 2 is 1, then 1 + 2 = 3.
+A lily patch doubles daily and fills a pond on day 48. When is it half full?|Day 47|Day 24,Day 46,Day 12|It doubles from half to full in one day.
+What has a neck but no head?|A bottle|A snake,A fish,A drum|A bottle has a neck.
+A father has 5 daughters. Each has 1 brother. How many children?|6|10,5,11|All share the same brother.
+How many squares are in a 2×2 grid?|5|4,6,8|4 small and 1 large.
+5 machines make 5 toys in 5 minutes. Time for 100 machines to make 100 toys?|5 minutes|100 minutes,20 minutes,1 minute|Each machine makes 1 toy in 5 minutes.
+What can you catch but not throw?|A cold|A ball,A stone,A net|You catch a cold.
+10 fish are in a tank. 3 drown. How many fish are in the tank?|10|7,3,13|Fish do not drown.`.split('\n').map(r=>r.split('|'));
+let bag=[];const teaser=()=>{if(!bag.length)bag=mix(T);const[q,c,w,e]=bag.pop();return Q(q,c,w.split(','),'Read every word again. There may be a trick.',e)};
+const F=[math,numbers,memory,logic,space,focus,equation,teaser];
+
+/* screens */
+let run,clock,wait;
+function show(h){clearInterval(clock);clearTimeout(wait);document.body.className=S.dark?'':'light';$('#app').innerHTML=`<div class="pop">${h}</div>`;scrollTo(0,0)}
+const back='<button onclick="home()">← Home</button>';
+const today=()=>new Date().getDate()%8;
+function home(){const st=S.last==day()||S.last==day(-1)?S.streak:0;
+show(`<div class="row"><h1>Brain Master<br><small class="mut">Mind gym</small></h1><div><button onclick="profile()" aria-label="Profile">👤</button> <button onclick="settings()" aria-label="Settings">⚙️</button></div></div>
+<div class="box"><div class="row"><b>Level ${level()}</b><span>⭐ ${S.xp} XP</span><span>🪙 ${S.coins}</span><span>🔥 ${st}</span></div><div class="bar"><b style="width:${S.xp%200/2}%"></b></div></div>
+<button class="wide main" onclick="start(-1,0)">🏋️ Daily brain workout ${S.daily==day()?'✅':''}</button>
+<button class="wide" onclick="levels(${today()})">📅 Today: score 70% in ${G[today()][0]} for 50 🪙 ${S.chal==day()?'✅':''}</button>
+<h2>Choose a game</h2><div class="grid">${G.map((g,i)=>`<button class="game" style="background:${g[2]}" onclick="levels(${i})"><i>${g[1]}</i>${g[0]}</button>`).join('')}</div>`)}
+function levels(i){show(`${back}<h1>${G[i][1]} ${G[i][0]}</h1>${L.map((n,l)=>`<button class="wide" ${l>S.un[i]?'disabled':''} onclick="start(${i},${l})">${l>S.un[i]?'🔒 ':''}${n}<br><small class="mut">${l>S.un[i]?'Score 70% on the level before':'Best: '+(S.best[i+'-'+l]||0)+'%'}</small></button>`).join('')}`)}
+function start(g,l){bag=[];run={g,l,n:0,len:+S.len,right:0,score:0,seen:new Set};next()}
+function next(){if(run.n>=run.len)return results();
+const i=run.g<0?[0,2,3,5,7,1,4,6][run.n%8]:run.g;let q,k,t=0;
+do{q=F[i](run.l);k=q.q+q.s+(q.m||'')+(q.o?q.o[q.a]:q.a)}while(run.seen.has(k)&&++t<50);run.seen.add(k);run.cur=q;run.done=false;run.hint=false;
+const head=`<div class="row">${back}<b>${run.n+1}/${run.len}</b><span>Score ${run.score}</span></div>`;
+if(q.m){show(`${head}<h2>Remember this</h2><div class="box stim">${q.m}</div>`);wait=setTimeout(()=>ask(head),2500+run.l*1000)}else ask(head)}
+function ask(head){const q=run.cur;run.t=[30,35,45][run.l]+(run.g==7?15:0);
+show(`${head}<p id="time">⏱ ${run.t}s</p><h2>${q.q}</h2><div class="stim">${q.s}</div>
+${q.grid?'':`<div class="grid">${q.o.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${o}</button>`).join('')}</div>`}
+<div id="fb"><button class="wide" onclick="hint()">💡 Hint (5 🪙)</button></div>`);
+clock=setInterval(()=>{$('#time').textContent=`⏱ ${--run.t}s`;if(run.t<=0)pick(-1)},1000)}
+function hint(){if(run.hint||run.done)return;if(S.coins<5){$('#fb').insertAdjacentHTML('beforeend','<p>You need 5 coins. Correct answers earn more.</p>');return}S.coins-=5;run.hint=true;save();$('#fb').innerHTML=`<p class="box">💡 ${run.cur.h}</p>`}
+function beep(ok){if(!S.sound)return;try{const c=beep.c||(beep.c=new AudioContext),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?880:200;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function pick(i){if(run.done)return;run.done=true;clearInterval(clock);const q=run.cur,ok=i==q.a;
+if(ok){run.right++;S.right++;run.score+=10*(run.l+1)+Math.ceil(run.t/5);S.xp+=10*(run.l+1);S.coins+=2}
+$('#o'+q.a)?.classList.add('ok');if(!ok)$('#o'+i)?.classList.add('no');beep(ok);save();run.n++;
+$('#fb').innerHTML=`<div class="box pop"><b>${ok?'✅ Correct!':i<0?'⏰ Time is up':'❌ Not this one'}</b><p>${q.e}</p><button class="wide main" onclick="next()">${run.n<run.len?'Next question':'See results'}</button></div>`;
+$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function results(){const{g,l,right,len,score}=run,pc=Math.round(right/len*100);let note='';
+S.rounds++;if(right==len)S.perfect++;
+if(S.last!=day()){S.streak=S.last==day(-1)?S.streak+1:1;S.last=day()}
+if(g<0){if(S.daily!=day()){S.daily=day();S.coins+=30;note='Workout bonus: +30 🪙'}}
+else{S.best[g+'-'+l]=Math.max(pc,S.best[g+'-'+l]||0);if(pc>=70&&l<2&&S.un[g]==l){S.un[g]++;note=`🔓 ${L[l+1]} unlocked! `}if(pc>=70&&g==today()&&S.chal!=day()){S.chal=day();S.coins+=50;note+='Daily challenge: +50 🪙'}}
+save();show(`<div class="box stim">${pc>=90?'🏆':pc>=70?'🎉':'💪'}<h1>${pc}%</h1>${right} of ${len} correct<br>Score ${score}</div><p class="stim" style="font-size:1rem">${note}</p>
+<button class="wide main" onclick="start(${g},${l})">Play again</button>${g>=0&&l<2&&S.un[g]>l?`<button class="wide" onclick="start(${g},${l+1})">Next level</button>`:''}${back}`)}
+function profile(){const A=[['🌱 First round',S.rounds>=1],['🔥 3-day streak',S.streak>=3],['📆 7-day streak',S.streak>=7],['💯 Perfect round',S.perfect>=1],['🎓 100 correct answers',S.right>=100],['🏅 Level 5',level()>=5],['👑 All games on Advanced',S.un.every(x=>x==2)]];
+show(`${back}<h1>${S.name.replace(/</g,'&lt;')}</h1><input id="nm" maxlength="20" aria-label="Your name" placeholder="Your name"> <button onclick="S.name=$('#nm').value.trim()||S.name;save();profile()">Save name</button>
+<div class="box">Level ${level()}<br>Rounds played: ${S.rounds}<br>Correct answers: ${S.right}<br>Coins: ${S.coins}</div><h2>Badges</h2>${A.map(([n,d])=>`<div class="box" style="opacity:${d?1:.4}">${n} ${d?'✅':'🔒'}</div>`).join('')}`)}
+function settings(){show(`${back}<h1>Settings</h1>
+<button class="wide" onclick="S.dark=!S.dark;save();settings()">Theme: ${S.dark?'Dark':'Light'}</button>
+<button class="wide" onclick="S.sound=!S.sound;save();settings()">Sound: ${S.sound?'On':'Off'}</button>
+<button class="wide" onclick="S.len=S.len==10?20:10;save();settings()">Questions per round: ${S.len}</button>
+<button class="wide no" onclick="if(this.dataset.y){try{localStorage.removeItem('brainMaster')}catch(e){}location.reload()}else{this.dataset.y=1;this.textContent='Tap again to erase all progress'}">Reset progress</button>`)}
+home();
+</script><script>
+const prog=n=>{$('#load .bar b').style.width=n+'%';$('#pc').textContent=n+'%'};
+$('#tip').textContent=P(['Tip: read the whole question before you tap.','Tip: score 70% to unlock the next level.','Warming up your neurons…','Tip: faster correct answers score more.']);
+for(let i=0;i<14;i++){const s=document.createElement('s'),z=N(3,7);s.style.cssText=`left:${R(100)}%;width:${z}px;height:${z}px;animation-duration:${N(12,28)}s;animation-delay:-${R(20)}s`;$('.sky').append(s)}
+const GR=[['#ff6b6b','#c2185b'],['#a66bff','#5524c9'],['#ff62c0','#a3198f'],['#4f8dff','#2438b8'],['#21d4e6','#066b9e'],['#35d98a','#087a68'],['#ffa338','#d14b0c'],['#e0ad19','#8a4b00']];
+home=function(){const st=S.last==day()||S.last==day(-1)?S.streak:0,t=today(),nm=S.name.replace(/</g,'&lt;');
+show(`<div class="row"><div class="hero"><div class="ava">${[...S.name][0].replace('<','?')}</div><div><small class="mut">Welcome back</small><h2 style="margin:0">${nm}</h2></div></div><div><button onclick="profile()" aria-label="Profile">👤</button> <button onclick="settings()" aria-label="Settings">⚙️</button></div></div>
+<div class="box"><div class="row"><b>Level ${level()}</b><span>🪙 ${S.coins}</span><span>🔥 ${st} day streak</span></div><div class="bar" style="margin:10px 0 4px"><b style="width:${S.xp%200/2}%"></b></div><small class="mut">${S.xp%200} / 200 XP to level ${level()+1}</small></div>
+<button class="wide daily" onclick="start(-1,0)"><i>🏋️</i><span>Daily brain workout<br><small>${S.daily==day()?'Done today ✅':'Mixed challenges, +30 🪙'}</small></span></button>
+<button class="wide" onclick="levels(${t})">📅 Today: score 70% in ${G[t][0]} for 50 🪙 ${S.chal==day()?'✅':''}</button>
+<h2>Choose a game</h2><div class="grid">${G.map((g,i)=>{const u=S.un[i];return`<button class="game" style="--g:${GR[i][1]}88;background:linear-gradient(150deg,${GR[i][0]},${GR[i][1]})" onclick="levels(${i})"><i>${g[1]}</i><span>${g[0]}</span><small><span class="dots">${'●'.repeat(u+1)+'○'.repeat(2-u)}</span> ${L[u]}<br>Best: ${S.best[i+'-'+u]||0}%</small><span class="play">▶ Play</span></button>`}).join('')}</div>`)};
+const party=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<45;i++){const c=document.createElement('div');c.className='conf';c.style.cssText=`left:${R(100)}%;background:hsl(${R(360)} 90% 60%);animation-delay:${R(500)}ms`;document.body.append(c);setTimeout(()=>c.remove(),2700)}};
+const fly=t=>{const d=document.createElement('div');d.className='fly';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1200)};
+const tbar=s=>`<div class="bar tbar"><b style="animation-duration:${s}s"></b></div>`;
+const oAsk=ask,oNext=next,oPick=pick,oRes=results;
+ask=function(h){oAsk(h);$('#time').insertAdjacentHTML('afterend',tbar(run.t)+`<div class="bar" style="height:5px"><b style="animation:none;width:${run.n/run.len*100}%"></b></div>`)};
+next=function(){oNext();if(run.n<run.len&&run.cur?.m&&!$('#time'))$('#app .stim')?.insertAdjacentHTML('afterend',tbar(2.5+run.l))};
+pick=function(i){if(run.done)return;const x=S.xp,c=S.coins,l=level();oPick(i);const b=$('.tbar b');if(b)b.style.animationPlayState='paused';
+if(S.xp>x)fly(`+${S.xp-x} XP  +${S.coins-c} 🪙`);if(level()>l){party();setTimeout(()=>fly(`🎉 Level ${level()}!`),600)}};
+results=function(){const c=S.coins;oRes();if(run.right/run.len>=.7)party();if(S.coins>c)fly(`+${S.coins-c} 🪙`)};
+prog(40);home();prog(70);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{prog(100);requestAnimationFrame(()=>{const l=$('#load');l.style.opacity=0;l.style.pointerEvents='none';setTimeout(()=>l.remove(),500)})});
+</script>
+<script>
+S.adv=S.adv||[[],[],[],[],[]];
+const W=[['Math World','Math Rush','🚀','#d14b0c','Solve sums to drive the rocket to the finish before time runs out. Chain correct answers for combos.'],
+['Mystery World','Number Lock','🔐','#6b2fb5','Crack the vault. Every clue shows a guess and how close it was. Digits never repeat.'],
+['Memory World','Memory Sequence','🔮','#a3198f','Watch the crystals light up, then tap them in the same order.'],
+['Logic World','Laser Mirror','🔦','#066b9e','Tap mirrors to turn them until the laser reaches the target.'],
+['Visual Puzzle World','Path Finder','🗺️','#087a68','Grab the key 🔑 to open the door, then reach the flag. Swipe on the maze or use the arrows. ⚡ gates are open on even move numbers.']];
+const stars=()=>S.adv.flat().reduce((a,b)=>a+(b||0),0);
+const BG=[['Night',0,''],['Aurora',8,'linear-gradient(160deg,#06383d,#1b1460)'],['Sunset',20,'linear-gradient(160deg,#4a1248,#7a2e22)']];
+let G2={};
+const theme=()=>document.body.style.background=S.dark&&BG[S.bg|0][2]?BG[S.bg|0][2]+' fixed':'';
+const oShow=show;show=h=>{oShow(h);theme();onkeydown=null};
+const oHome=home;home=function(){oHome();$('#app .daily').insertAdjacentHTML('beforebegin',`<button class="wide daily" onclick="worlds()"><i>🌍</i><span>Brain Adventure<br><small>5 worlds · ⭐ ${stars()}/135</small></span></button>`)};
+function worlds(){const d=Math.floor(Date.now()/864e5);
+show(`${back}<h1>Brain Adventure</h1><p>⭐ ${stars()} · 🪙 ${S.coins}</p>${W.map((w,i)=>`<button class="wide daily" style="background:linear-gradient(120deg,${w[3]},#171c55)" onclick="map(${i})"><i>${w[2]}</i><span>${w[0]}<br><small>${w[1]} · ⭐ ${S.adv[i].reduce((a,b)=>a+(b||0),0)}/27</small></span></button>`).join('')}
+<button class="wide" onclick="intro(${d%5},${d%3},1)">📅 Daily puzzle: +40 🪙 ${S.dp==day()?'✅':''}</button>
+<button class="wide" onclick="intro(R(5),R(9),2)">🎲 Random challenge</button>
+<button class="wide" onclick="gift()">🎁 ${S.gift==day()?'Reward claimed today':'Claim daily reward'}</button>
+<button class="wide" onclick="nextBg()">🎨 Background: ${BG[S.bg|0][0]} <br><small>Aurora at 8 ⭐, Sunset at 20 ⭐ (dark theme)</small></button>`)}
+function gift(){if(S.gift==day())return;S.streakG=S.gift==day(-1)?(S.streakG|0)+1:1;S.gift=day();const c=15+5*Math.min(S.streakG,7);S.coins+=c;save();worlds();fly(`+${c} 🪙`)}
+function nextBg(){let b=((S.bg|0)+1)%3;if(stars()<BG[b][1])b=0;S.bg=b;save();worlds()}
+function map(w){show(`<button onclick="worlds()">← Worlds</button><h1>${W[w][2]} ${W[w][0]}</h1>${[0,1,2,3,4,5,6,7,8].map(l=>{const open=!l||S.adv[w][l-1];return`<button style="display:block;width:45%;margin:14px 0 14px ${[5,28,50,28][l%4]}%;background:${open?W[w][3]:''};color:#fff" ${open?'':'disabled'} onclick="intro(${w},${l},0)">${open?'Stage '+(l+1):'🔒 '+(l+1)}<br>${'★'.repeat(S.adv[w][l]|0)+'☆'.repeat(3-(S.adv[w][l]|0))}</button>`}).join('')}`)}
+function intro(w,l,mode){show(`<button onclick="worlds()">← Worlds</button><div class="box stim"><div style="font-size:4.5rem">${W[w][2]}</div><h1>${W[w][1]}</h1><small>Stage ${l+1}</small></div><p class="box">${W[w][4]}</p><button class="wide main" onclick="go(${w},${l},${mode})">▶ Start</button>`)}
+function go(w,l,mode){G2={w,l,mode,miss:0,hint:0};[rush,lock,seq,laser,maze][w]()}
+function frame(body){show(`<div class="row"><button onclick="map(${G2.w})">← Map</button><b>Stage ${G2.l+1}</b><span>🪙 <span id="cn">${S.coins}</span></span></div><h2>${W[G2.w][1]}</h2>${body}<button class="wide" onclick="help()">💡 Hint (5 🪙)</button><p id="msg" class="box" aria-live="polite">Good luck!</p>`)}
+const say=t=>$('#msg').textContent=t;
+function help(){if(G2.done)return;if(S.coins<5)return say('You need 5 coins. Claim the daily reward or win stages.');S.coins-=5;G2.hint=1;save();$('#cn').textContent=S.coins;G2.help()}
+function win(n,why){const{w,l,mode}=G2;G2.done=1;clearInterval(clock);const old=S.adv[w][l]|0;n=Math.max(1,n-G2.hint);
+if(mode!=2&&mode!=1)S.adv[w][l]=Math.max(old,n);
+let c=mode==2?10:mode?0:Math.max(0,n-old)*5,x=20+l*5;if(mode==1&&S.dp!=day()){S.dp=day();c+=40}S.coins+=c;S.xp+=x;save();beep(1);
+wait=setTimeout(()=>{show(`<div class="box stim">🏆<h1>Stage clear!</h1><div style="font-size:3rem;color:#ffd447">${'★'.repeat(n)+'☆'.repeat(3-n)}</div>+${x} XP · +${c} 🪙</div><p class="box">${why}</p>${mode==0&&l<8?`<button class="wide main" onclick="intro(${w},${l+1},0)">Next stage</button>`:''}<button class="wide" onclick="go(${w},${l},${mode})">Replay</button><button class="wide" onclick="worlds()">Worlds</button>`);party()},900)}
+
+/* Math Rush */
+function rush(){Object.assign(G2,{got:0,combo:0,t:45,need:6+G2.l,pts:0});frame(`<div class="row"><b id="tm">⏱ 45s</b><b id="cb">Combo 0</b></div><div class="box" style="position:relative;height:60px"><span id="car" style="position:absolute;left:3%;font-size:2rem;transition:left .4s">🚀</span><span style="position:absolute;right:8px;font-size:2rem">🏁</span></div><div id="qa"></div>`);
+G2.help=()=>{[...document.querySelectorAll('#qa button')].filter((b,i)=>i!=G2.q.a).slice(0,2).forEach(b=>b.disabled=true)};
+rushQ();clock=setInterval(()=>{$('#tm').textContent=`⏱ ${--G2.t}s`;if(G2.t<=0){clearInterval(clock);G2.done=1;$('#qa').innerHTML=`<button class="wide main" onclick="go(${G2.w},${G2.l},${G2.mode})">Time up. Try again</button>`}},1000)}
+function rushQ(){const q=G2.q=math(Math.floor(G2.l/3));$('#qa').innerHTML=`<div class="stim">${q.s}</div><div class="grid">${q.o.map((o,i)=>`<button class="opt" onclick="rushA(${i})">${o}</button>`).join('')}</div>`}
+function rushA(i){if(G2.done)return;const q=G2.q,ok=i==q.a;beep(ok);
+if(ok){G2.got++;G2.combo++;G2.pts+=10*Math.min(G2.combo,5);say(`Correct! ${G2.pts} points`)}else{G2.combo=0;G2.miss++;G2.t=Math.max(1,G2.t-3);say(`−3s. ${q.e}`)}
+$('#cb').textContent=`Combo ${G2.combo}`;$('#car').style.left=3+75*G2.got/G2.need+'%';
+if(G2.got>=G2.need)win(3-Math.min(2,G2.miss),`You scored ${G2.pts} points. Consecutive answers multiply points up to ×5.`);else rushQ()}
+
+/* Number Lock */
+const score=(c,g)=>{let a=0,b=0;[...g].forEach((d,i)=>{if(c[i]==d)a++;else if(c.includes(d))b++});return[a,b]};
+function genLock(len,digits){let all=[''];for(let i=0;i<len;i++)all=all.flatMap(s=>[...'0123456789'.slice(0,digits)].filter(d=>!s.includes(d)).map(d=>s+d));
+const code=P(all);let left=all,clues=[];while(left.length>1){const g=P(all);if(g==code)continue;const k=score(code,g)+'',f=left.filter(c=>score(c,g)+''==k);if(f.length<left.length*.7||left.length<4&&f.length<left.length){left=f;clues.push([g,...score(code,g)])}}return{code,clues}}
+function lock(){const len=G2.l<5?3:4,{code,clues}=genLock(len,Math.min(10,6+G2.l));G2.in='';
+frame(`<div class="box">${clues.map(([g,a,b])=>`<div class="row"><b style="letter-spacing:8px;font-size:1.4rem">${g}</b><small>✅ ${a} right place<br>🔄 ${b} wrong place</small></div>`).join('<hr>')}</div><div class="stim" id="dial">${'_ '.repeat(len)}</div><div class="cells" style="grid-template-columns:repeat(5,1fr)">${[...'0123456789'].map(d=>`<button onclick="dig('${d}')">${d}</button>`).join('')}</div><button class="wide" onclick="dig('')">⌫ Clear</button>`);
+G2.code=code;G2.help=()=>say(`The first digit is ${code[0]}.`)}
+function dig(d){if(G2.done)return;const n=G2.code.length;G2.in=d?G2.in+d:'';$('#dial').textContent=(G2.in+'_'.repeat(n)).slice(0,n).split('').join(' ');
+if(G2.in.length<n)return;if(G2.in==G2.code)win(3-Math.min(2,G2.miss),`The code ${G2.code} is the only one that fits every clue.`);else{G2.miss++;beep(0);const[a,b]=score(G2.code,G2.in);say(`${G2.in}: ${a} right place, ${b} wrong place. Try again.`);G2.in=''}}
+
+/* Memory Sequence */
+function seq(){const k=G2.l<5?4:6;G2.seq=Array.from({length:3+G2.l},()=>R(k));G2.at=0;
+frame(`<div class="grid">${['#ef4565','#3b82f6','#22c55e','#eab308','#a855f7','#f97316'].slice(0,k).map((c,i)=>`<button id="pd${i}" aria-label="Crystal ${i+1}" onclick="pad(${i})" style="height:95px;font-size:2rem;background:${c};opacity:.45">${'◆●▲■★♥'[i]}</button>`).join('')}</div>`);
+G2.help=()=>play();play()}
+function tone(i){const b=$('#pd'+i);b.style.opacity=1;setTimeout(()=>b.style.opacity=.45,300);if(S.sound)try{const c=beep.c||(beep.c=new AudioContext),o=c.createOscillator(),g=c.createGain();o.frequency.value=262+i*66;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.3)}catch(e){}}
+function play(){clearTimeout(wait);G2.busy=1;G2.at=0;say('Watch…');let j=0;const step=()=>{if(j==G2.seq.length){G2.busy=0;say('Your turn');return}tone(G2.seq[j++]);wait=setTimeout(step,Math.max(380,650-G2.l*30))};wait=setTimeout(step,700)}
+function pad(i){if(G2.busy||G2.done)return;tone(i);if(i!=G2.seq[G2.at]){G2.miss++;G2.busy=1;say('Not quite. Watch again.');wait=setTimeout(play,700);return}
+if(++G2.at==G2.seq.length)win(3-Math.min(2,G2.miss),`You remembered ${G2.seq.length} steps. Grouping them in threes helps.`);else say(`${G2.at} of ${G2.seq.length}`)}
+
+/* Laser Mirror */
+function genLaser(n,turns){for(;;){const start=N(1,n-2);let x=-1,y=start,dx=1,dy=0,ok=true;const used=new Set,m={};
+for(let k=0;k<=turns&&ok;k++){const len=N(1,3);for(let s=0;s<len;s++){x+=dx;y+=dy;if(x<0||y<0||x>=n||y>=n||used.has(x+','+y)){ok=false;break}used.add(x+','+y)}
+if(ok&&k<turns){const s=P([-1,1]),nx=dy?s:0,ny=dx?s:0,sol=(nx==-dy&&ny==-dx)?'/':'\\';m[x+','+y]=sol;dx=nx;dy=ny}}
+if(!ok)continue;const goal=x+','+y,sol={...m},walls=new Set;for(let i=0;i<n*n;i++){const p=i%n+','+Math.floor(i/n);if(!used.has(p)){const r=Math.random();if(r<.15)walls.add(p);else if(r<.22)m[p]=P(['/','\\'])}}
+for(const p in sol)m[p]=P(['/','\\']);const g={n,start,m,sol,goal,walls};if(!trace(g).hit)return g}}
+function trace(g){let x=-1,y=g.start,dx=1,dy=0;const pts=[[x,y]];for(let i=0;i<99;i++){x+=dx;y+=dy;pts.push([x,y]);const p=x+','+y;if(x<0||y<0||x>=g.n||y>=g.n||g.walls.has(p))break;if(p==g.goal)return{pts,hit:true};const t=g.m[p];if(t=='/')[dx,dy]=[-dy,-dx];else if(t)[dx,dy]=[dy,dx]}return{pts,hit:false}}
+function laser(){const l=G2.l,g=G2.g=genLaser(l<3?5:l<6?6:7,2+Math.floor(l/2));G2.taps=0;G2.need=Object.keys(g.sol).filter(p=>g.m[p]!=g.sol[p]).length;
+frame('<div id="bd"></div>');G2.help=()=>{const p=Object.keys(g.sol).find(p=>g.m[p]!=g.sol[p]);if(p){const[x,y]=p.split(',').map(Number);say(`Turn the mirror in column ${x+1}, row ${y+1}.`)}};draw()}
+function draw(){const g=G2.g,t=trace(g);let h=`<svg viewBox="-30 0 ${g.n*40+30} ${g.n*40}" style="width:100%">`;
+for(let y=0;y<g.n;y++)for(let x=0;x<g.n;x++){const p=x+','+y,X=x*40,Y=y*40,m=g.m[p];h+=`<g onclick="turn('${p}')"><rect x="${X+1}" y="${Y+1}" width="38" height="38" rx="7" fill="${g.walls.has(p)?'#596089':'#10163f'}"/>${m?`<path d="M${X+8} ${Y+(m=='/'?32:8)}L${X+32} ${Y+(m=='/'?8:32)}" stroke="#aef4ff" stroke-width="6" stroke-linecap="round"/>`:''}${p==g.goal?`<circle cx="${X+20}" cy="${Y+20}" r="11" fill="${t.hit?'#3dff9a':'#ffd447'}"/>`:''}</g>`}
+$('#bd').innerHTML=h+`<text x="-28" y="${g.start*40+27}" font-size="20">🔦</text><polyline points="${t.pts.map(([x,y])=>`${x*40+20},${y*40+20}`).join(' ')}" fill="none" stroke="#ff3d81" stroke-width="4" style="filter:drop-shadow(0 0 5px #ff3d81);pointer-events:none"/></svg>`;return t.hit}
+function turn(p){const g=G2.g;if(G2.done||!g.m[p])return;g.m[p]=g.m[p]=='/'?'\\':'/';G2.taps++;beep(1);if(draw())win(G2.taps<=G2.need+2?3:G2.taps<=G2.need*2+4?2:1,'Each mirror turns the beam by 90°. Tracing backwards from the target is a useful strategy.')}
+
+/* Path Finder */
+const D4=[[0,-1],[1,0],[0,1],[-1,0]];
+function paths(open,from,block){const prev={[from]:from},q=[from];for(const p of q){const[x,y]=p.split(',').map(Number);for(const[dx,dy]of D4){const k=(x+dx)+','+(y+dy);if(open.has(k)&&!(k in prev)&&k!=block){prev[k]=p;q.push(k)}}}return{prev,q}}
+const route=(pr,a,b)=>{const r=[];while(b!=a){r.unshift(b);b=pr[b]}return r};
+function genMaze(n){for(;;){const open=new Set(['0,0']),st=[[0,0]];while(st.length){const[x,y]=st[st.length-1],c=D4.map(([a,b])=>[x+2*a,y+2*b]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n&&!open.has(a+','+b));if(!c.length){st.pop();continue}const[a,b]=P(c);open.add((x+a)/2+','+(y+b)/2);open.add(a+','+b);st.push([a,b])}
+const goal=(n-1)+','+(n-1),main=route(paths(open,'0,0').prev,'0,0',goal),door=main[Math.floor(main.length*.65)],side=paths(open,'0,0',door),keyAt=side.q[side.q.length-1];
+if(keyAt=='0,0')continue;const gate=main[Math.floor(main.length*.3)];return{n,open,goal,door,key:keyAt,gate,main}}}
+function maze(){const l=G2.l,z=G2.z=genMaze(l<3?7:l<6?9:11);if(l<2||z.gate==z.key)z.gate='';Object.assign(G2,{pos:'0,0',has:0,moves:0});
+const a=route(paths(z.open,'0,0',z.door).prev,'0,0',z.key).length;const all=paths(z.open,z.key).prev;z.best=a+route(all,z.key,z.goal).length;
+frame(`<div id="bd" style="touch-action:none"></div><div class="cells" style="grid-template-columns:repeat(5,1fr)">${['⬆️','➡️','⬇️','⬅️'].map((s,i)=>`<button onclick="move(${i})">${s}</button>`).join('')}<button onclick="move(-1)">Wait</button></div>`);
+G2.help=()=>{const t=G2.has?z.goal:z.key,pr=paths(z.open,G2.pos,G2.has?'':z.door).prev,[x,y]=G2.pos.split(',').map(Number),[a,b]=route(pr,G2.pos,t)[0].split(',').map(Number);say(`Head ${D4.findIndex(d=>d[0]==a-x&&d[1]==b-y)==0?'up':b>y?'down':a>x?'right':'left'}.`)};
+let s;$('#bd').ontouchstart=e=>s=e.touches[0];$('#bd').ontouchend=e=>{const t=e.changedTouches[0],x=t.clientX-s.clientX,y=t.clientY-s.clientY;if(Math.max(Math.abs(x),Math.abs(y))>20)move(Math.abs(x)>Math.abs(y)?(x>0?1:3):(y>0?2:0))};
+onkeydown=e=>{const i=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);if(i>=0)move(i)};mdraw()}
+function mdraw(){const z=G2.z;let h=`<svg viewBox="0 0 ${z.n*20} ${z.n*20}" style="width:100%">`;for(let y=0;y<z.n;y++)for(let x=0;x<z.n;x++){const p=x+','+y,ic=p==G2.pos?'🤖':p==z.goal?'🏁':!G2.has&&p==z.key?'🔑':!G2.has&&p==z.door?'🚪':p==z.gate?(G2.moves%2?'⚡':'✨'):'';h+=`<rect x="${x*20}" y="${y*20}" width="20" height="20" fill="${z.open.has(p)?'#dff7ff':'#173a52'}"/><text x="${x*20+10}" y="${y*20+15}" font-size="14" text-anchor="middle">${ic}</text>`}$('#bd').innerHTML=h+'</svg>'}
+function move(i){if(G2.done)return;const z=G2.z;let p=G2.pos;if(i>=0){const[x,y]=p.split(',').map(Number);p=(x+D4[i][0])+','+(y+D4[i][1]);if(!z.open.has(p))return;if(p==z.door&&!G2.has)return say('The door is locked. Find the key.')}
+if(p==z.gate&&(G2.moves+1)%2)return say('The gate would be charged. Press Wait, then try.');
+G2.pos=p;G2.moves++;if(p==z.key&&!G2.has){G2.has=1;beep(1);say('Key found! The door is open.')}mdraw();
+if(p==z.goal)win(G2.moves<=z.best+4?3:G2.moves<=z.best*1.5?2:1,`You finished in ${G2.moves} moves. Planning key first, then exit, keeps the route short.`)}
+const rnHome = home;
+home = function(){
+  rnHome();
+  $('#app').insertAdjacentHTML('beforeend', `
+    <footer class="rn-footer">
+      <div class="rn-mark">RN</div>
+      <div><strong>Brain Master – Mind Gym</strong><br><small>Created &amp; developed by RN</small></div>
+      <button class="rn-about" onclick="aboutRN()">About</button>
+    </footer>
+    <p class="rn-copy">© 2026 RN · Learn, think and play</p>
+  `);
+};
+function aboutRN(){
+  show(`${back}<div class="box rn-about-card">
+    <div class="rn-mark rn-large">RN</div>
+    <h1>Brain Master</h1>
+    <p class="mut">Mind Gym · Created &amp; developed by RN</p>
+    <p>Build your thinking skills with quick challenges, number puzzles, memory games and logic adventures.</p>
+    <h2>What's inside</h2>
+    <p><b>13 games</b> across Brain Training and Brain Adventure, with three difficulty levels for the training games, daily challenges, rewards and progress tracking.</p>
+    <h2>Your progress &amp; privacy</h2>
+    <p>Your game progress and settings are saved in this browser on this device. The game does not require an account. Clearing browser data may erase saved progress.</p>
+    <p class="mut">© 2026 RN. All rights reserved.</p>
+    <button class="wide main" onclick="home()">Back to games</button>
+  </div>`);
+}
+home();
+</script>
+</body></html>
